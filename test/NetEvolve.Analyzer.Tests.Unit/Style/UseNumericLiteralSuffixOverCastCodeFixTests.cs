@@ -35,87 +35,87 @@ public sealed class UseNumericLiteralSuffixOverCastCodeFixTests
     [Test]
     [Arguments(
         """
-            public sealed class Sample
-            {
-                public long Value = {|NE0013:(long)0|};
-            }
-            """,
+        public sealed class Sample
+        {
+            public long Value = {|NE0013:(long)0|};
+        }
+        """,
         """
-            public sealed class Sample
-            {
-                public long Value = 0L;
-            }
-            """
+        public sealed class Sample
+        {
+            public long Value = 0L;
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public void Run()
             {
-                public void Run()
-                {
-                    var value = {|NE0013:(long)0|};
-                }
+                var value = {|NE0013:(long)0|};
             }
-            """,
+        }
+        """,
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public void Run()
             {
-                public void Run()
-                {
-                    var value = 0L;
-                }
+                var value = 0L;
             }
-            """
+        }
+        """
     )]
     // Regression test: an ArgumentSyntax with no ref/name-colon has the exact same span as the cast it
     // wraps, which used to make FindNode return the wrong node without getInnermostNodeForTie: true.
     [Arguments(
         """
-            public sealed class Sample
-            {
-                public void Accept(long value) { }
+        public sealed class Sample
+        {
+            public void Accept(long value) { }
 
-                public void Run()
-                {
-                    Accept({|NE0013:(long)0|});
-                }
+            public void Run()
+            {
+                Accept({|NE0013:(long)0|});
             }
-            """,
+        }
+        """,
         """
-            public sealed class Sample
-            {
-                public void Accept(long value) { }
+        public sealed class Sample
+        {
+            public void Accept(long value) { }
 
-                public void Run()
-                {
-                    Accept(0L);
-                }
+            public void Run()
+            {
+                Accept(0L);
             }
-            """
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public void Run(long value)
             {
-                public void Run(long value)
+                if (value == {|NE0013:(long)0|})
                 {
-                    if (value == {|NE0013:(long)0|})
-                    {
-                    }
                 }
             }
-            """,
+        }
+        """,
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public void Run(long value)
             {
-                public void Run(long value)
+                if (value == 0L)
                 {
-                    if (value == 0L)
-                    {
-                    }
                 }
             }
-            """
+        }
+        """
     )]
     public Task CastToLong_ReplacedWithSuffixedLiteral_AcrossContexts(string source, string fixedSource) =>
         CSharpCodeFixVerifier<
