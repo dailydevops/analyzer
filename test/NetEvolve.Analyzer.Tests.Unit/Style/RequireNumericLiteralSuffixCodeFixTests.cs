@@ -43,99 +43,99 @@ public sealed class RequireNumericLiteralSuffixCodeFixTests
     [Test]
     [Arguments(
         """
-            public sealed class Sample
-            {
-                public long Value = {|NE0012:0|};
-            }
-            """,
+        public sealed class Sample
+        {
+            public long Value = {|NE0012:0|};
+        }
+        """,
         """
-            public sealed class Sample
-            {
-                public long Value = 0L;
-            }
-            """
+        public sealed class Sample
+        {
+            public long Value = 0L;
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public void Run()
             {
-                public void Run()
-                {
-                    long value = {|NE0012:0|};
-                }
+                long value = {|NE0012:0|};
             }
-            """,
+        }
+        """,
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public void Run()
             {
-                public void Run()
-                {
-                    long value = 0L;
-                }
+                long value = 0L;
             }
-            """
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
-            {
-                public void Accept(long value) { }
+        public sealed class Sample
+        {
+            public void Accept(long value) { }
 
-                public void Run()
-                {
-                    Accept({|NE0012:0|});
-                }
-            }
-            """,
-        """
-            public sealed class Sample
+            public void Run()
             {
-                public void Accept(long value) { }
+                Accept({|NE0012:0|});
+            }
+        }
+        """,
+        """
+        public sealed class Sample
+        {
+            public void Accept(long value) { }
 
-                public void Run()
-                {
-                    Accept(0L);
-                }
+            public void Run()
+            {
+                Accept(0L);
             }
-            """
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public void Run(long value)
             {
-                public void Run(long value)
+                if (value == {|NE0012:0|})
                 {
-                    if (value == {|NE0012:0|})
-                    {
-                    }
                 }
             }
-            """,
+        }
+        """,
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public void Run(long value)
             {
-                public void Run(long value)
+                if (value == 0L)
                 {
-                    if (value == 0L)
-                    {
-                    }
                 }
             }
-            """
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
-            {
-                public long GetValue() => {|NE0012:0|};
-            }
-            """,
+        public sealed class Sample
+        {
+            public long GetValue() => {|NE0012:0|};
+        }
+        """,
         """
-            public sealed class Sample
-            {
-                public long GetValue() => 0L;
-            }
-            """
+        public sealed class Sample
+        {
+            public long GetValue() => 0L;
+        }
+        """
     )]
     public Task Context_MissingSuffix_AddsL(string before, string after) =>
         CSharpCodeFixVerifier<
