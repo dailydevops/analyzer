@@ -59,56 +59,56 @@ public sealed class RequireNumericLiteralSuffixAnalyzerTests
     [Test]
     [Arguments(
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public void Method()
             {
-                public void Method()
-                {
-                    long value = {|NE0012:0|};
-                }
+                long value = {|NE0012:0|};
             }
-            """
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
-            {
-                public void Accept(long value) { }
+        public sealed class Sample
+        {
+            public void Accept(long value) { }
 
-                public void Call() => Accept({|NE0012:0|});
-            }
-            """
+            public void Call() => Accept({|NE0012:0|});
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
+        public sealed class Sample
+        {
+            public bool Check(long value)
             {
-                public bool Check(long value)
+                if (value == {|NE0012:0|})
                 {
-                    if (value == {|NE0012:0|})
-                    {
-                        return true;
-                    }
-
-                    return false;
+                    return true;
                 }
+
+                return false;
             }
-            """
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
-            {
-                public long GetValue() => {|NE0012:0|};
-            }
-            """
+        public sealed class Sample
+        {
+            public long GetValue() => {|NE0012:0|};
+        }
+        """
     )]
     [Arguments(
         """
-            public sealed class Sample
-            {
-                public long? Value = {|NE0012:0|};
-            }
-            """
+        public sealed class Sample
+        {
+            public long? Value = {|NE0012:0|};
+        }
+        """
     )]
     public Task MissingSuffix_VariousContexts_ReportsDiagnostic(string source) =>
         CSharpAnalyzerVerifier<RequireNumericLiteralSuffixAnalyzer>.VerifyAnalyzerAsync(source);
@@ -293,19 +293,17 @@ public sealed class RequireNumericLiteralSuffixAnalyzerTests
             """
         );
 
-    private static string FieldWithDiagnostic(string type, string literal) =>
-        $$"""
-            public sealed class Sample
-            {
-                public {{type}} Value = {|NE0012:{{literal}}|};
-            }
-            """;
+    private static string FieldWithDiagnostic(string type, string literal) => $$"""
+        public sealed class Sample
+        {
+            public {{type}} Value = {|NE0012:{{literal}}|};
+        }
+        """;
 
-    private static string FieldWithoutDiagnostic(string type, string literal) =>
-        $$"""
-            public sealed class Sample
-            {
-                public {{type}} Value = {{literal}};
-            }
-            """;
+    private static string FieldWithoutDiagnostic(string type, string literal) => $$"""
+        public sealed class Sample
+        {
+            public {{type}} Value = {{literal}};
+        }
+        """;
 }
