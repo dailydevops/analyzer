@@ -50,13 +50,11 @@ run the test executable directly with the platform's own filter syntax rather th
 dotnet run --project test/NetEvolve.Analyzer.Tests.Unit -- --treenode-filter "/*/*/OneTypePerFileAnalyzerTests/*"
 ```
 
-Mutation testing (Stryker.NET, `mutation-level: Complete`, break threshold 0) is configured per Roslyn
-variant: `stryker-config.json` targets `Roslyn5_6` (tested by the `net10.0` slice) and is the only config CI
-runs (`.github/workflows/mutation.yml`); `stryker-config.roslyn4_4.json` and `stryker-config.roslyn4_14.json`
-are manual-only, and there is no config for `4_7`. Each config runs against both test projects;
-Stryker.NET has no native way to mutate multiple source projects from one config, hence the split. The
-mutated source is identical across variants. To run one, use the `dotnet-stryker` tool, passing
-`--config-file <file>`.
+Mutation testing (Stryker.NET, `mutation-level: Complete`, break threshold 0) is configured in
+`stryker-config.json` in solution context (`Analyzer.slnx`), because dotnet-stryker 5.1.0 rejects project
+settings when the repository root contains a single solution. It is the only config and runs in CI
+(`.github/workflows/mutation.yml`). To run it locally, use the `dotnet-stryker` tool, passing
+`--config-file stryker-config.json`.
 
 CI (`.github/workflows/cicd.yml`) delegates to a shared reusable workflow
 (`dailydevops/pipelines/.github/workflows/build-dotnet-single.yml`) that builds and tests
