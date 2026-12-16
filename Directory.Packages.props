@@ -6,7 +6,7 @@
   <ItemGroup>
     <GlobalPackageReference Include="CSharpier.MSBuild" Version="1.4.3" />
     <GlobalPackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
-    <GlobalPackageReference Include="Meziantou.Analyzer" Version="3.0.355" />
+    <GlobalPackageReference Include="Meziantou.Analyzer" Version="3.0.357" />
     <GlobalPackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
     <GlobalPackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
     <GlobalPackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.12.1" />
