@@ -174,6 +174,10 @@ automatically calculated during the build process.
 - **Issues**: Report bugs or request features on [GitHub Issues](https://github.com/dailydevops/analyzer/issues)
 - **Documentation**: Read the full documentation in this repository
 
+## Further reading
+
+- [My Analyzer Shipped Without Checking Its Own Source](https://daily-devops.net/posts/analyzer-dogfooding-roslyn-mef-pitfall/): how this analyzer came to check its own code
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
