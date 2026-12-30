@@ -15,7 +15,7 @@
     <GitVersionTargetFramework>net10.0</GitVersionTargetFramework>
   </PropertyGroup>
   <PropertyGroup Label="Target frameworks">
-    <_NetTargetFrameworks>net6.0;net7.0;net8.0;net9.0;net10.0</_NetTargetFrameworks>
+    <_NetTargetFrameworks>net6.0;net7.0;net8.0;net9.0;net10.0;net11.0</_NetTargetFrameworks>
     <_ClassicTargetFrameworks>net472;net48;net481</_ClassicTargetFrameworks>
     <_TestTargetFrameworks>$(_NetTargetFrameworks)</_TestTargetFrameworks>
     <_TestTargetFrameworks Condition=" '$(OS)' == 'Windows_NT' ">$(_TestTargetFrameworks);$(_ClassicTargetFrameworks)</_TestTargetFrameworks>

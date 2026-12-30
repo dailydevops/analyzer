@@ -11,7 +11,7 @@ version, by four sibling projects in `src/NetEvolve.Analyzer/` that all import t
 `NetEvolve.Analyzer.Build.props` and differ only in the `RoslynApiVersion` they set:
 `NetEvolve.Analyzer.Roslyn4_4.csproj` (4.4.0), `...Roslyn4_7.csproj` (4.7.0),
 `...Roslyn4_14.csproj` (4.14.0 — the baseline), and `...Roslyn5_6.csproj` (5.6.0, latest). Both test
-projects multi-target `$(_TestTargetFrameworks)` (`net6.0;net7.0;net8.0;net9.0;net10.0`, plus
+projects multi-target `$(_TestTargetFrameworks)` (`net6.0;net7.0;net8.0;net9.0;net10.0;net11.0`, plus
 `net472;net48;net481` on Windows) and, per `$(TargetFramework)`, `ProjectReference` a *different*
 variant for compile-time access to the analyzer/code-fix types — `net8.0`→`Roslyn4_7`,
 `net9.0`→`Roslyn4_14`, `net10.0`→`Roslyn5_6`, every other TFM→`Roslyn4_4` — so the same test suite
