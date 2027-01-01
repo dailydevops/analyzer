@@ -6,7 +6,7 @@
     <PackageProjectUrl>https://github.com/dailydevops/analyzer</PackageProjectUrl>
     <PackageReleaseNotes>$(PackageProjectUrl)/releases</PackageReleaseNotes>
     <PackageTags></PackageTags>
-    <CopyrightYearStart>2024</CopyrightYearStart>
+    <CopyrightYearStart>2026</CopyrightYearStart>
 
     <DisableRecommendedPackage>NetEvolve.Analyzer</DisableRecommendedPackage>
   </PropertyGroup>
